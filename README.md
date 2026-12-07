@@ -16,6 +16,10 @@ The goal was to replace fixed-latency memory modeling with a cycle-accurate DRAM
 - Shadow-memory validation for read/write correctness
 - Stress tests for read-after-write dependencies, bidirectional traffic, outstanding requests, and burst modes
 
+## Questa integration smoke test
+
+The SystemVerilog testbench sent 128 requests through the DPI-C bridge, with concurrent reads and writes, backpressure, and up to 64 requests in flight. Shadow-memory checks compared returned read data with expected values. The integration was exercised with DDR4, DDR5, GDDR6, and HBM2 timing models.
+
 ## Key Results
 
 - DDR4 1-channel 128-bit tile access improved throughput from 10.90 B/cycle to 15.18 B/cycle in single-beat mode.
@@ -33,4 +37,4 @@ The goal was to replace fixed-latency memory modeling with a cycle-accurate DRAM
 
 ## Full Report
 
-See: `docs/AXI_Ramulator2_Memory_Subsystem_Report.pdf`
+[Read the full report](docs/AXI_Ramulator2_Memory_Subsystem_Report.pdf) for the co-simulation framework and the DDR4 and HBM3 throughput study.
